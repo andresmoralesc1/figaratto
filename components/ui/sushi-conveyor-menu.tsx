@@ -393,10 +393,11 @@ export function SushiConveyorMenu({
   const geo = React.useMemo(() => {
     if (!size.stage || count === 0) return null;
     const span = halfSpan(makeGeo(1000, count, 100, kb)) / 100;
-    const cap = wide ? 150 : clamp(size.section * 0.143, 96, 150);
-    const fit = (size.stage - 8) / (2 * span);
-    return makeGeo(size.stage, count, Math.round(clamp(fit, Math.min(96, cap), cap)), kb);
-  }, [size.stage, size.section, count, kb, wide]);
+    const cap = wide ? 150 : clamp(size.section * 0.16, 72, 148);
+    const fit = (size.stage - 16) / (2 * span);
+    const minPlate = narrow ? 56 : 72;
+    return makeGeo(size.stage, count, Math.round(clamp(fit, Math.min(minPlate, fit), cap)), kb);
+  }, [size.stage, size.section, count, kb, wide, narrow]);
 
   const live = React.useRef({
     geo: null as Geo | null,
@@ -473,7 +474,13 @@ export function SushiConveyorMenu({
       shadow.style.opacity = (1 - 0.5 * clamp(e, 0, 1)).toFixed(3);
     }
     const anchor = anchors.current[i];
-    if (anchor) anchor.style.transform = `scale(${(1 / (q.k * (1 + LIFT_SCALE * e))).toFixed(4)})`;
+    if (anchor) {
+      const totalScale = q.k * (1 + LIFT_SCALE * e);
+      const edgePad = Math.min(g.width / 2, 92);
+      const clampedX = clamp(q.x, edgePad, g.width - edgePad);
+      const shiftX = (clampedX - q.x) / totalScale;
+      anchor.style.transform = `translate3d(${shiftX.toFixed(2)}px,0,0) scale(${(1 / totalScale).toFixed(4)})`;
+    }
   }, []);
 
   const paintBelt = React.useCallback(() => {
@@ -1003,7 +1010,7 @@ export function SushiConveyorMenu({
   const tiers = legendEntries(items, legend);
   const g = geo;
   const control =
-    "inline-flex size-10 items-center justify-center rounded-full border border-border bg-card text-muted-foreground shadow-sm outline-none transition-colors hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring motion-reduce:transition-none cursor-pointer";
+    "inline-flex size-11 sm:size-10 items-center justify-center rounded-full border border-border bg-card text-muted-foreground shadow-sm outline-none transition-colors hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring motion-reduce:transition-none cursor-pointer";
 
   const HeadingTag = headingAs;
   const headingSizeClass =
@@ -1062,7 +1069,7 @@ export function SushiConveyorMenu({
       className={
         wide
           ? "min-h-[4rem]"
-          : `mx-auto mt-3 max-w-md px-2 text-center ${narrow ? "min-h-[4.25rem]" : "min-h-[3.25rem]"}`
+          : `mx-auto mt-3 max-w-md px-2 text-center ${narrow ? "min-h-[5.5rem]" : "min-h-[3.5rem]"}`
       }
     >
       <p className={`text-sm ${current ? "font-semibold text-foreground" : "text-muted-foreground"}`}>
@@ -1078,9 +1085,18 @@ export function SushiConveyorMenu({
         )}
       </p>
       {current?.description && (
-        <p className="mt-1 text-[13px] leading-relaxed text-muted-foreground">
+        <p className="mt-1 text-[13px] leading-relaxed text-muted-foreground line-clamp-2 sm:line-clamp-none">
           {current.description}
         </p>
+      )}
+      {!wide && current && active !== null && (
+        <button
+          type="button"
+          onClick={() => open(active)}
+          className="mt-2.5 inline-flex min-h-[40px] items-center justify-center rounded-full border border-border bg-card px-4 py-1.5 text-xs font-medium text-primary shadow-2xs hover:bg-secondary transition-colors cursor-pointer whitespace-nowrap"
+        >
+          Ver ficha y pedir
+        </button>
       )}
     </div>
   );
@@ -1627,17 +1643,17 @@ function DishDialog({
       aria-modal="true"
       aria-labelledby={titleId}
       data-dish-dialog
-      className="fixed inset-0 z-50 flex items-center justify-center overflow-y-auto p-4 text-foreground sm:p-8"
+      className="fixed inset-0 z-50 flex items-start sm:items-center justify-center overflow-y-auto p-4 text-foreground sm:p-8"
       onKeyDown={onKeyDown}
     >
       <div
         aria-hidden="true"
-        className={`absolute inset-0 bg-background/80 backdrop-blur-md transition-opacity duration-300 motion-reduce:transition-none ${
+        className={`fixed inset-0 bg-background/80 backdrop-blur-md transition-opacity duration-300 motion-reduce:transition-none ${
           shown ? "opacity-100" : "opacity-0"
         }`}
         onClick={dismiss}
       />
-      <div className="relative grid w-full max-w-[52rem] items-center gap-6 p-6 sm:grid-cols-[minmax(0,1fr)_minmax(0,20rem)] sm:gap-10 sm:p-10">
+      <div className="relative my-auto grid w-full max-w-[52rem] items-center gap-6 p-6 pb-[max(1.5rem,env(safe-area-inset-bottom))] sm:grid-cols-[minmax(0,1fr)_minmax(0,20rem)] sm:gap-10 sm:p-10">
         <div
           aria-hidden="true"
           className={`absolute inset-0 rounded-[2rem] border border-border bg-card shadow-2xl transition-[opacity,scale] duration-300 motion-reduce:transition-none ${

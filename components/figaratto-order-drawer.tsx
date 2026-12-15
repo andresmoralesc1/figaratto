@@ -112,7 +112,7 @@ export function FigarattoOrderDrawer({
     >
       <div
         onClick={(e) => e.stopPropagation()}
-        className="flex h-full w-full max-w-md flex-col bg-card text-card-foreground shadow-2xl border-l border-border"
+        className="flex h-[100dvh] w-full max-w-md flex-col bg-card text-card-foreground shadow-2xl border-l border-border"
       >
         {/* Drawer Header */}
         <div className="flex items-center justify-between border-b border-border px-6 py-5">
@@ -128,7 +128,7 @@ export function FigarattoOrderDrawer({
             type="button"
             onClick={onClose}
             aria-label="Cerrar pedido"
-            className="inline-flex size-10 items-center justify-center rounded-full border border-border text-muted-foreground hover:text-foreground transition-colors cursor-pointer"
+            className="inline-flex size-11 sm:size-10 items-center justify-center rounded-full border border-border text-muted-foreground hover:text-foreground transition-colors cursor-pointer"
           >
             <X className="size-4" />
           </button>
@@ -250,28 +250,28 @@ export function FigarattoOrderDrawer({
                     </div>
                     <div className="min-w-0 flex-1">
                       <div className="flex items-start justify-between gap-2">
-                        <p className="text-sm font-semibold leading-snug text-foreground">
+                        <p className="pt-1 text-sm font-semibold leading-snug text-foreground">
                           {item.shortName}
                         </p>
                         <button
                           type="button"
                           onClick={() => onRemove(item.id)}
                           aria-label={`Quitar ${item.shortName}`}
-                          className="p-1 text-muted-foreground hover:text-destructive transition-colors cursor-pointer"
+                          className="inline-flex size-11 sm:size-9 -mr-2 -mt-1 items-center justify-center rounded-full text-muted-foreground hover:text-destructive transition-colors cursor-pointer shrink-0"
                         >
-                          <Trash2 className="size-3.5" />
+                          <Trash2 className="size-4" />
                         </button>
                       </div>
-                      <p className="mt-0.5 text-xs text-muted-foreground">{item.portion}</p>
+                      <p className="text-xs text-muted-foreground">{item.portion}</p>
                       <div className="mt-3 flex items-center justify-between">
                         <div className="inline-flex items-center rounded-full border border-border bg-background">
                           <button
                             type="button"
                             onClick={() => onDecrement(item.id)}
                             aria-label={`Disminuir ${item.shortName}`}
-                            className="inline-flex size-8 items-center justify-center text-muted-foreground hover:text-foreground transition-colors cursor-pointer"
+                            className="inline-flex size-11 sm:size-9 items-center justify-center text-muted-foreground hover:text-foreground transition-colors cursor-pointer"
                           >
-                            <Minus className="size-3.5" />
+                            <Minus className="size-4 sm:size-3.5" />
                           </button>
                           <span className="w-7 text-center font-mono text-xs font-medium tabular-nums">
                             {quantity}
@@ -280,9 +280,9 @@ export function FigarattoOrderDrawer({
                             type="button"
                             onClick={() => onIncrement(item.id)}
                             aria-label={`Aumentar ${item.shortName}`}
-                            className="inline-flex size-8 items-center justify-center text-muted-foreground hover:text-foreground transition-colors cursor-pointer"
+                            className="inline-flex size-11 sm:size-9 items-center justify-center text-muted-foreground hover:text-foreground transition-colors cursor-pointer"
                           >
-                            <Plus className="size-3.5" />
+                            <Plus className="size-4 sm:size-3.5" />
                           </button>
                         </div>
                         <span className="font-mono text-sm font-medium tabular-nums text-foreground">
@@ -309,7 +309,7 @@ export function FigarattoOrderDrawer({
                     onChange={(e) =>
                       setZoneId(e.target.value as (typeof DELIVERY_ZONES)[number]["id"])
                     }
-                    className="w-full min-h-[42px] rounded-xl border border-input bg-background px-3 py-2 text-sm text-foreground focus:outline-none focus:ring-2 focus:ring-ring"
+                    className="w-full min-h-[44px] rounded-xl border border-input bg-background px-3 py-2 text-base sm:text-sm text-foreground focus:outline-none focus:ring-2 focus:ring-ring"
                   >
                     {DELIVERY_ZONES.map((z) => (
                       <option key={z.id} value={z.id}>
@@ -333,7 +333,7 @@ export function FigarattoOrderDrawer({
                     value={customerName}
                     onChange={(e) => setCustomerName(e.target.value)}
                     placeholder="Ej. Camila Restrepo"
-                    className="w-full min-h-[42px] rounded-xl border border-input bg-background px-3 py-2 text-sm text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-ring"
+                    className="w-full min-h-[44px] rounded-xl border border-input bg-background px-3 py-2 text-base sm:text-sm text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-ring"
                   />
                 </div>
 
@@ -350,7 +350,7 @@ export function FigarattoOrderDrawer({
                     value={giftNote}
                     onChange={(e) => setGiftNote(e.target.value)}
                     placeholder="Ej. Tarjeta de cumpleaños, entregar a las 4:00 p. m."
-                    className="w-full min-h-[42px] rounded-xl border border-input bg-background px-3 py-2 text-sm text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-ring"
+                    className="w-full min-h-[44px] rounded-xl border border-input bg-background px-3 py-2 text-base sm:text-sm text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-ring"
                   />
                 </div>
               </div>
@@ -360,7 +360,7 @@ export function FigarattoOrderDrawer({
 
         {/* Drawer Footer */}
         {lines.length > 0 && !confirmedCode && (
-          <div className="border-t border-border bg-background/60 px-6 py-5 space-y-4">
+          <div className="border-t border-border bg-background/60 px-6 pt-5 pb-[max(1.25rem,env(safe-area-inset-bottom))] space-y-4">
             <div className="space-y-1.5 text-sm">
               <div className="flex justify-between text-muted-foreground">
                 <span>Subtotal</span>

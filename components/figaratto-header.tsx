@@ -67,7 +67,7 @@ export function FigarattoHeader({
                 ? `Abrir tu pedido (${orderCount} ${orderCount === 1 ? "producto" : "productos"})`
                 : "Abrir tu pedido"
             }
-            className={`inline-flex min-h-[42px] items-center gap-2 rounded-full px-4 py-2 text-sm font-medium transition-all duration-200 whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background ${
+            className={`inline-flex min-h-[44px] items-center gap-2 rounded-full px-4 py-2 text-sm font-medium transition-all duration-200 whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background ${
               justAdded
                 ? "bg-primary text-primary-foreground shadow-md scale-[1.03]"
                 : orderCount > 0
@@ -94,26 +94,33 @@ export function FigarattoHeader({
         </div>
       </div>
 
-      {/* Mobile Navigation Panel */}
+      {/* Mobile Navigation Backdrop & Panel */}
       {mobileOpen && (
-        <nav
-          aria-label="Navegación móvil"
-          className="md:hidden border-t border-border bg-background px-6 py-4"
-        >
-          <ul className="flex flex-col gap-1">
-            {NAV_LINKS.map((item) => (
-              <li key={item.href}>
-                <a
-                  href={item.href}
-                  onClick={() => setMobileOpen(false)}
-                  className="flex min-h-[44px] items-center text-base font-medium text-foreground hover:text-primary transition-colors"
-                >
-                  {item.label}
-                </a>
-              </li>
-            ))}
-          </ul>
-        </nav>
+        <>
+          <div
+            aria-hidden="true"
+            onClick={() => setMobileOpen(false)}
+            className="fixed inset-0 top-16 z-30 bg-foreground/25 backdrop-blur-[1px] md:hidden"
+          />
+          <nav
+            aria-label="Navegación móvil"
+            className="relative z-40 md:hidden border-t border-border bg-background px-6 py-4 shadow-lg"
+          >
+            <ul className="flex flex-col gap-1">
+              {NAV_LINKS.map((item) => (
+                <li key={item.href}>
+                  <a
+                    href={item.href}
+                    onClick={() => setMobileOpen(false)}
+                    className="flex min-h-[46px] items-center text-base font-medium text-foreground hover:text-primary transition-colors"
+                  >
+                    {item.label}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </nav>
+        </>
       )}
     </header>
   );

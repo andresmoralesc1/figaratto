@@ -4,6 +4,7 @@ import * as React from "react";
 import {
   ArrowRight,
   Plus,
+  Minus,
   Check,
   MessageCircle,
   Instagram,
@@ -338,36 +339,38 @@ export function FigarattoBespokeHome({ meta }: FigarattoBespokeHomeProps) {
               </h2>
             </div>
 
-            {/* Interactive Segmented Category Filter */}
-            <div
-              role="tablist"
-              aria-label="Filtrar por categoría"
-              className="inline-flex flex-wrap items-center gap-1 rounded-full bg-secondary p-1 self-start md:self-auto"
-            >
-              {CATEGORIES.map((category) => {
-                const isActive = selectedCategory === category;
-                return (
-                  <button
-                    key={category}
-                    type="button"
-                    role="tab"
-                    aria-selected={isActive}
-                    onClick={() => setSelectedCategory(category)}
-                    className={`min-h-[38px] rounded-full px-4 py-1.5 text-xs font-medium transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
-                      isActive
-                        ? "bg-card text-foreground shadow-xs"
-                        : "text-muted-foreground hover:text-foreground"
-                    }`}
-                  >
-                    {category}
-                  </button>
-                );
-              })}
+            {/* Interactive Segmented Category Filter (single-row scrollable on narrow mobile) */}
+            <div className="w-full md:w-auto overflow-x-auto no-scrollbar -mx-1 px-1">
+              <div
+                role="tablist"
+                aria-label="Filtrar por categoría"
+                className="inline-flex flex-nowrap items-center gap-1 rounded-full bg-secondary p-1"
+              >
+                {CATEGORIES.map((category) => {
+                  const isActive = selectedCategory === category;
+                  return (
+                    <button
+                      key={category}
+                      type="button"
+                      role="tab"
+                      aria-selected={isActive}
+                      onClick={() => setSelectedCategory(category)}
+                      className={`min-h-[40px] rounded-full px-4 py-1.5 text-xs font-medium transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                        isActive
+                          ? "bg-card text-foreground shadow-xs"
+                          : "text-muted-foreground hover:text-foreground"
+                      }`}
+                    >
+                      {category}
+                    </button>
+                  );
+                })}
+              </div>
             </div>
           </div>
 
           {/* Uniform 3-column Product Grid */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-7 gap-y-10">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-7 gap-y-8 sm:gap-y-10">
             {filteredCreations.map((item) => {
               const isJustAdded = justAddedId === item.id;
               const qtyInCart = orderMap[item.id] ?? 0;
@@ -378,12 +381,12 @@ export function FigarattoBespokeHome({ meta }: FigarattoBespokeHomeProps) {
                   key={item.id}
                   className="group flex flex-col justify-between rounded-2xl border border-border bg-card overflow-hidden transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md"
                 >
-                  {/* Lead with Studio Imagery */}
+                  {/* Lead with Studio Imagery (4:3 on mobile to reduce scroll fatigue, 1:1 on tablet/desktop) */}
                   <button
                     type="button"
                     onClick={() => setSelectedDetail(item)}
                     aria-label={`Ver ficha de ${item.title}`}
-                    className="relative aspect-square w-full overflow-hidden bg-secondary/70 text-left cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring"
+                    className="relative aspect-[4/3] sm:aspect-square w-full overflow-hidden bg-secondary/70 text-left cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring"
                   >
                     {imgFailed ? (
                       <div className="flex size-full flex-col items-center justify-center p-6 text-center">
@@ -448,7 +451,7 @@ export function FigarattoBespokeHome({ meta }: FigarattoBespokeHomeProps) {
                       <button
                         type="button"
                         onClick={() => addItemById(item.id)}
-                        className={`inline-flex min-h-[40px] items-center gap-1.5 rounded-full px-4 py-2 text-xs font-medium transition-all duration-200 whitespace-nowrap shrink-0 cursor-pointer ${
+                        className={`inline-flex min-h-[44px] sm:min-h-[40px] items-center gap-1.5 rounded-full px-4 py-2 text-xs font-medium transition-all duration-200 whitespace-nowrap shrink-0 cursor-pointer ${
                           isJustAdded
                             ? "bg-foreground text-background"
                             : "bg-primary text-primary-foreground hover:opacity-95"
@@ -482,11 +485,11 @@ export function FigarattoBespokeHome({ meta }: FigarattoBespokeHomeProps) {
           className="border-t border-border bg-secondary/35 py-16 lg:py-24"
         >
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-10 grid grid-cols-1 lg:grid-cols-12 items-stretch gap-10 lg:gap-14">
-            {/* Editorial Workshop Photography */}
-            <div className="lg:col-span-6">
-              <div className="relative h-full min-h-[320px] sm:min-h-[420px] w-full overflow-hidden rounded-2xl bg-secondary">
+            {/* Editorial Workshop Photography (below copy on mobile, left column on desktop) */}
+            <div className="order-2 lg:order-1 lg:col-span-6">
+              <div className="relative h-full min-h-[280px] sm:min-h-[420px] w-full overflow-hidden rounded-2xl bg-secondary">
                 {atelierImgError ? (
-                  <div className="flex h-full min-h-[340px] flex-col items-center justify-center p-8 text-center">
+                  <div className="flex h-full min-h-[280px] flex-col items-center justify-center p-8 text-center">
                     <span className="font-display text-2xl text-foreground">Obrador Figaratto</span>
                     <span className="mt-2 text-sm text-muted-foreground">
                       Horneado diario en Santa Mónica & Granada, Cali
@@ -507,7 +510,7 @@ export function FigarattoBespokeHome({ meta }: FigarattoBespokeHomeProps) {
             </div>
 
             {/* Interactive 3-Chapter Craft Breakdown */}
-            <div className="lg:col-span-6 flex flex-col justify-between py-1 space-y-8">
+            <div className="order-1 lg:order-2 lg:col-span-6 flex flex-col justify-between py-1 space-y-8">
               <div className="space-y-3">
                 <p className="text-xs font-medium tracking-[0.14em] text-muted-foreground">
                   El Obrador · Técnica y Temperatura
@@ -532,9 +535,9 @@ export function FigarattoBespokeHome({ meta }: FigarattoBespokeHomeProps) {
                       aria-expanded={isOpen}
                       className="w-full py-5 text-left transition-colors cursor-pointer group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                     >
-                      <div className="flex items-baseline justify-between gap-4">
-                        <span className="flex items-baseline gap-3">
-                          <span className="font-mono text-xs tabular-nums text-muted-foreground">
+                      <div className="flex items-center justify-between gap-4">
+                        <span className="flex items-baseline gap-3 min-w-0">
+                          <span className="font-mono text-xs tabular-nums text-muted-foreground shrink-0">
                             {chapter.index}.
                           </span>
                           <span
@@ -547,13 +550,24 @@ export function FigarattoBespokeHome({ meta }: FigarattoBespokeHomeProps) {
                             {chapter.title}
                           </span>
                         </span>
-                        <span className="font-mono text-xs tabular-nums text-muted-foreground whitespace-nowrap shrink-0">
-                          {chapter.metric}
+                        <span className="flex items-center gap-3 shrink-0">
+                          <span className="hidden sm:inline font-mono text-xs tabular-nums text-muted-foreground whitespace-nowrap">
+                            {chapter.metric}
+                          </span>
+                          <span
+                            aria-hidden="true"
+                            className="inline-flex size-7 items-center justify-center rounded-full border border-border text-muted-foreground group-hover:text-foreground transition-colors"
+                          >
+                            {isOpen ? <Minus className="size-3.5" /> : <Plus className="size-3.5" />}
+                          </span>
                         </span>
                       </div>
 
                       {isOpen && (
                         <div className="mt-3 pl-7 space-y-2 text-sm leading-relaxed text-muted-foreground">
+                          <p className="sm:hidden font-mono text-xs tabular-nums text-primary">
+                            {chapter.metric}
+                          </p>
                           <p className="text-foreground/90">{chapter.summary}</p>
                           <p className="text-xs text-muted-foreground">{chapter.detail}</p>
                         </div>
@@ -616,7 +630,7 @@ export function FigarattoBespokeHome({ meta }: FigarattoBespokeHomeProps) {
                           key={occ}
                           type="button"
                           onClick={() => setEventOccasion(occ)}
-                          className={`min-h-[40px] rounded-full px-4 py-1.5 text-xs font-medium transition-colors cursor-pointer whitespace-nowrap shrink-0 ${
+                          className={`min-h-[44px] sm:min-h-[40px] rounded-full px-4 py-1.5 text-xs font-medium transition-colors cursor-pointer whitespace-nowrap shrink-0 ${
                             active
                               ? "bg-[#FAF8F5] text-[#1C1614]"
                               : "border border-white/16 text-[#D8D0C8] hover:border-white/35 hover:text-white"
@@ -641,7 +655,7 @@ export function FigarattoBespokeHome({ meta }: FigarattoBespokeHomeProps) {
                           key={sz}
                           type="button"
                           onClick={() => setEventSize(sz)}
-                          className={`min-h-[40px] rounded-full px-4 py-1.5 text-xs font-medium transition-colors cursor-pointer whitespace-nowrap shrink-0 ${
+                          className={`min-h-[44px] sm:min-h-[40px] rounded-full px-4 py-1.5 text-xs font-medium transition-colors cursor-pointer whitespace-nowrap shrink-0 ${
                             active
                               ? "bg-[#FAF8F5] text-[#1C1614]"
                               : "border border-white/16 text-[#D8D0C8] hover:border-white/35 hover:text-white"
@@ -667,7 +681,7 @@ export function FigarattoBespokeHome({ meta }: FigarattoBespokeHomeProps) {
                     value={eventNote}
                     onChange={(e) => setEventNote(e.target.value)}
                     placeholder="Ej. Sábado 28 · Mix de frutos rojos, pistacho y brookie"
-                    className="w-full min-h-[44px] rounded-xl border border-white/15 bg-[#1C1614] px-4 py-2 text-sm text-white placeholder:text-[#988C82] focus:outline-none focus:ring-2 focus:ring-white/35"
+                    className="w-full min-h-[46px] rounded-xl border border-white/15 bg-[#1C1614] px-4 py-2 text-base sm:text-sm text-white placeholder:text-[#988C82] focus:outline-none focus:ring-2 focus:ring-white/35"
                   />
                 </div>
 
@@ -742,24 +756,26 @@ export function FigarattoBespokeHome({ meta }: FigarattoBespokeHomeProps) {
         </div>
       </footer>
 
-      {/* SUBTLE ORDER CONFIRMATION TOAST (non-blocking) */}
+      {/* SUBTLE ORDER CONFIRMATION TOAST (full-width centered on mobile, bottom-right on desktop) */}
       {toastItemName && !drawerOpen && (
         <div
           role="status"
           aria-live="polite"
-          className="fixed bottom-5 right-5 z-40 flex items-center gap-3 rounded-full border border-border bg-card px-4 py-2.5 text-xs text-card-foreground shadow-lg"
+          className="fixed inset-x-4 bottom-[max(1rem,env(safe-area-inset-bottom))] sm:inset-x-auto sm:right-5 sm:bottom-5 z-40 flex items-center justify-between sm:justify-start gap-3 rounded-full border border-border bg-card px-4 py-2.5 text-xs text-card-foreground shadow-lg"
         >
-          <span className="inline-flex size-5 items-center justify-center rounded-full bg-primary/12 text-primary">
-            <Check aria-hidden="true" className="size-3" />
+          <span className="flex items-center gap-2.5 min-w-0">
+            <span className="inline-flex size-5 shrink-0 items-center justify-center rounded-full bg-primary/12 text-primary">
+              <Check aria-hidden="true" className="size-3" />
+            </span>
+            <span className="font-medium truncate">{toastItemName} agregado</span>
           </span>
-          <span className="font-medium">{toastItemName} agregado</span>
           <button
             type="button"
             onClick={() => {
               setToastItemName(null);
               setDrawerOpen(true);
             }}
-            className="inline-flex items-center gap-1 font-semibold text-primary hover:underline cursor-pointer whitespace-nowrap shrink-0"
+            className="inline-flex min-h-[36px] items-center gap-1 font-semibold text-primary hover:underline cursor-pointer whitespace-nowrap shrink-0 pl-1"
           >
             <ShoppingBag aria-hidden="true" className="size-3.5" />
             <span>Ver pedido ({totalCount})</span>
@@ -767,29 +783,29 @@ export function FigarattoBespokeHome({ meta }: FigarattoBespokeHomeProps) {
         </div>
       )}
 
-      {/* PRODUCT DETAIL MODAL (from Collection Grid) */}
+      {/* PRODUCT DETAIL MODAL (scrollable & safe on compact mobile viewports) */}
       {selectedDetail && (
         <div
           role="dialog"
           aria-modal="true"
           aria-labelledby="figaratto-detail-title"
-          className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 bg-foreground/50 backdrop-blur-xs"
+          className="fixed inset-0 z-50 flex items-end sm:items-center justify-center p-0 sm:p-6 bg-foreground/50 backdrop-blur-xs"
           onClick={() => setSelectedDetail(null)}
         >
           <div
             onClick={(e) => e.stopPropagation()}
-            className="relative grid w-full max-w-2xl grid-cols-1 sm:grid-cols-2 overflow-hidden rounded-3xl border border-border bg-card shadow-2xl"
+            className="relative grid w-full max-w-2xl max-h-[90dvh] overflow-y-auto grid-cols-1 sm:grid-cols-2 rounded-t-3xl sm:rounded-3xl border border-border bg-card shadow-2xl"
           >
             <button
               type="button"
               onClick={() => setSelectedDetail(null)}
               aria-label="Cerrar ficha"
-              className="absolute right-4 top-4 z-10 inline-flex size-9 items-center justify-center rounded-full bg-card/90 border border-border text-muted-foreground hover:text-foreground transition-colors cursor-pointer"
+              className="absolute right-4 top-4 z-10 inline-flex size-11 sm:size-9 items-center justify-center rounded-full bg-card/90 border border-border text-muted-foreground hover:text-foreground transition-colors cursor-pointer"
             >
               <X className="size-4" />
             </button>
 
-            <div className="aspect-square bg-secondary">
+            <div className="aspect-[4/3] sm:aspect-square bg-secondary shrink-0">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
                 src={selectedDetail.plateImage}
@@ -799,7 +815,7 @@ export function FigarattoBespokeHome({ meta }: FigarattoBespokeHomeProps) {
               />
             </div>
 
-            <div className="flex flex-col justify-between p-6 sm:p-8 gap-5">
+            <div className="flex flex-col justify-between p-6 pb-[max(1.5rem,env(safe-area-inset-bottom))] sm:p-8 gap-5">
               <div className="space-y-3">
                 <p className="text-xs text-muted-foreground">
                   {selectedDetail.category} · {selectedDetail.portion}
